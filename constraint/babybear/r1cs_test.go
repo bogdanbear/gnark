@@ -15,8 +15,6 @@ import (
 	"github.com/consensys/gnark/frontend/cs/r1cs"
 	"github.com/consensys/gnark/frontend/cs/scs"
 	"github.com/consensys/gnark/internal/backend/circuits"
-	"github.com/consensys/gnark/internal/widecommitter"
-
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
 
@@ -35,7 +33,7 @@ func TestSerialization(t *testing.T) {
 			builder := r1cs.NewBuilder[constraint.U32]
 			if name == "commit" {
 				// smallfield builders do not support commitment. We use the wrapper which has the methods
-				builder = widecommitter.From(builder)
+				builder = frontend.From(builder)
 			}
 
 			r1cs1, err := frontend.CompileGeneric(fr.Modulus(), builder, tc.Circuit)

@@ -14,7 +14,6 @@ import (
 	"github.com/consensys/gnark/frontend/cs/r1cs"
 	"github.com/consensys/gnark/frontend/cs/scs"
 	"github.com/consensys/gnark/internal/smallfields/tinyfield"
-	"github.com/consensys/gnark/internal/widecommitter"
 	"github.com/consensys/gnark/std/algebra/emulated/sw_bn254"
 	"github.com/consensys/gnark/std/math/emulated"
 	"github.com/consensys/gnark/std/math/emulated/emparams"
@@ -122,7 +121,7 @@ func TestCompileEmulatedCircuit(t *testing.T) {
 
 	assignment := &EmulatedCircuit[emparams.BN254Fp]{A: emulated.ValueOf[emparams.BN254Fp](2), B: emulated.ValueOf[emparams.BN254Fp](4)}
 
-	ccs, err := frontend.CompileU32(f, widecommitter.From(scs.NewBuilder), &EmulatedCircuit[emparams.BN254Fp]{})
+	ccs, err := frontend.CompileU32(f, frontend.From(scs.NewBuilder), &EmulatedCircuit[emparams.BN254Fp]{})
 	assert.NoError(err)
 
 	w, err := frontend.NewWitness(assignment, f)
@@ -131,7 +130,7 @@ func TestCompileEmulatedCircuit(t *testing.T) {
 	err = ccs.IsSolved(w)
 	assert.NoError(err)
 
-	ccs2, err := frontend.CompileU32(f, widecommitter.From(r1cs.NewBuilder), &EmulatedCircuit[emparams.BN254Fp]{})
+	ccs2, err := frontend.CompileU32(f, frontend.From(r1cs.NewBuilder), &EmulatedCircuit[emparams.BN254Fp]{})
 	assert.NoError(err)
 
 	err = ccs2.IsSolved(w)
@@ -178,7 +177,7 @@ func TestPairTestSolve(t *testing.T) {
 	err = test.IsSolved(&PairCircuit{}, &witness, testSmallField)
 	assert.NoError(err)
 
-	ccs, err := frontend.CompileU32(testSmallField, widecommitter.From(scs.NewBuilder), &PairCircuit{})
+	ccs, err := frontend.CompileU32(testSmallField, frontend.From(scs.NewBuilder), &PairCircuit{})
 	assert.NoError(err)
 
 	w, err := frontend.NewWitness(&witness, testSmallField)

@@ -8,7 +8,6 @@ import (
 	"github.com/consensys/gnark/frontend"
 	"github.com/consensys/gnark/frontend/cs/r1cs"
 	"github.com/consensys/gnark/frontend/cs/scs"
-	"github.com/consensys/gnark/internal/widecommitter"
 	"github.com/consensys/gnark/std/math/fieldextension"
 	"github.com/consensys/gnark/test"
 )
@@ -119,14 +118,14 @@ func TestWideCommitment(t *testing.T) {
 	assert.Error(err)
 
 	// should pass as we provide with builder with WideCommitment support
-	_, err = frontend.CompileU32(f, widecommitter.From(r1cs.NewBuilder), &wideCommitment{withCommitment: false})
+	_, err = frontend.CompileU32(f, frontend.From(r1cs.NewBuilder), &wideCommitment{withCommitment: false})
 	assert.NoError(err)
-	_, err = frontend.CompileU32(f, widecommitter.From(scs.NewBuilder), &wideCommitment{withCommitment: false})
+	_, err = frontend.CompileU32(f, frontend.From(scs.NewBuilder), &wideCommitment{withCommitment: false})
 	assert.NoError(err)
 
 	// shouldn't pass if we have mixed WithCommitment and WithWideCommitment
-	_, err = frontend.CompileU32(f, widecommitter.From(scs.NewBuilder), &wideCommitment{withCommitment: true})
+	_, err = frontend.CompileU32(f, frontend.From(scs.NewBuilder), &wideCommitment{withCommitment: true})
 	assert.Error(err)
-	_, err = frontend.CompileU32(f, widecommitter.From(r1cs.NewBuilder), &wideCommitment{withCommitment: true})
+	_, err = frontend.CompileU32(f, frontend.From(r1cs.NewBuilder), &wideCommitment{withCommitment: true})
 	assert.Error(err)
 }
